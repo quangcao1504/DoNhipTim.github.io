@@ -1,12 +1,3 @@
-/* May uoc luong nhip tim (HR) va SpO2: ESP32 + MAX30102 + OLED 128x64 (I2C).
- * CHI DUNG CHO HOC TAP, KHONG dung de chan doan y te.
- *
- * - Can ESP-IDF v5.2 tro len (dung driver I2C kieu moi: driver/i2c_master.h). Xem README.md.
- * - Noi day: SDA = GPIO21, SCL = GPIO22; MAX30102 o dia chi 0x57; OLED o 0x3C hoac 0x3D.
- * - idf.py menuconfig -> "HR SpO2 STEM": chon bo dieu khien man (SSD1306 / SH1106),
- *   bat/tat in so lieu CSV qua Serial.
- * - Thuat toan HR/SpO2 nam o ppg.c (C thuan, kiem thu tren may tinh: thu muc test/).
- * - Moi so in ra man hinh, log va CSV deu tao bang so nguyen (khong dung %f). */
 #include <stdio.h>
 #include <string.h>
 #include <stdbool.h>
@@ -43,8 +34,7 @@ static i2c_master_bus_handle_t s_bus;
 static i2c_master_dev_handle_t s_max;
 static i2c_master_dev_handle_t s_oled;
 
-/* Doi so thuc khong am thanh chuoi co 'so_le' chu so sau dau cham, chi dung so nguyen.
- * Vi du: 72.46 voi so_le = 1 -> "72.5". Gia tri am, NaN hoac qua lon duoc doi ve 0 / 1000000. */
+/* Doi so thuc khong am thanh chuoi co 'so_le' chu so sau dau cham, chi dung so nguyen. */
 static void so_thap_phan(char *dst, size_t n, float v, int so_le)
 {
     long he = 1;
@@ -112,11 +102,7 @@ static int max_read_samples(uint32_t *red, uint32_t *ir, int max_n)
 
 /* =================== OLED 128x64 (I2C) =================== */
 #if defined(CONFIG_HRSPO2_OLED_SH1106)
-/* SH1106 (thuong gap o man 1,3"): RAM 132 cot (datasheet SH1106 V2.3, Sino Wealth). Man 128 cot
- * thuong duoc noi tu cot 2 nen lech 2 cot (theo cach noi cua module, datasheet khong ghi).
- * Datasheet trang 19: "Don't use any commands not mentioned above" => khong gui 0x8D (charge pump)
- * va 0x20 (addressing mode) cua SSD1306. Thay bang 0xAD,0x8B: bat bo DC-DC (trang 22).
- * 0xD9,0x22 va 0xDB,0x35 la gia tri mac dinh khi bat nguon (trang 26, 27). */
+
 #define OLED_COT_DAU 2
 static const uint8_t k_oled_init[] = {
     0xAE, 0xD5,0x80, 0xA8,0x3F, 0xD3,0x00, 0x40, 0xAD,0x8B,
