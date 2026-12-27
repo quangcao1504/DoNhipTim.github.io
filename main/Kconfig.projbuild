@@ -1,0 +1,27 @@
+menu "HR SpO2 STEM"
+
+    choice HRSPO2_OLED_CHIP
+        prompt "Bo dieu khien man hinh OLED"
+        default HRSPO2_OLED_SSD1306
+        help
+            Chon dung chip dieu khien cua man OLED 128x64 I2C.
+            Man 0,96 inch thuong dung SSD1306; man 1,3 inch thuong dung SH1106.
+            Neu chu bi lech sang ngang, co cot rac o mep, hoac man khong sang,
+            hay thu lua chon con lai roi build va nap lai.
+
+        config HRSPO2_OLED_SSD1306
+            bool "SSD1306 (thuong la man 0,96 inch)"
+
+        config HRSPO2_OLED_SH1106
+            bool "SH1106 (thuong la man 1,3 inch)"
+    endchoice
+
+    config HRSPO2_CSV_OUTPUT
+        bool "In so lieu CSV qua Serial (de chep vao Excel)"
+        default y
+        help
+            Moi lan tinh (khoang 1 giay) in mot dong bat dau bang "CSV,":
+            t_s, ngon_tay, hr_bpm, spo2_pct, R, ir, red.
+            Dau chuong trinh in mot dong tieu de. Xem README.md.
+
+endmenu
